@@ -26,3 +26,10 @@ import math  # noqa: E402,F401
 @helper("Returns whether the refund requires teamchat approval based on limit.")
 def requires_approval(refund_cents: int, limit_cents: int) -> bool:
     return refund_cents > limit_cents
+
+
+# --- stage: format_reply_message ---
+@helper("Returns the plain and short reply message telling the customer about the refund.")
+def format_reply_message(refund_cents: int, sign_off: str) -> str:
+    dollars = refund_cents / 100
+    return f"Refunded ${dollars:.2f}. {sign_off}"
