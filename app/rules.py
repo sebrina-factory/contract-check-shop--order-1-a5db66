@@ -20,3 +20,9 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
 
 import datetime  # noqa: E402,F401
 import math  # noqa: E402,F401
+
+
+# --- stage: requires_approval ---
+@helper("Returns whether the refund requires teamchat approval based on limit.")
+def requires_approval(refund_cents: int, limit_cents: int) -> bool:
+    return refund_cents > limit_cents
