@@ -33,3 +33,9 @@ def requires_approval(refund_cents: int, limit_cents: int) -> bool:
 def format_reply_message(refund_cents: int, sign_off: str) -> str:
     dollars = refund_cents / 100
     return f"Refunded ${dollars:.2f}. {sign_off}"
+
+
+# --- stage: is_valid_ticket ---
+@helper("Returns true if both ticket and order identifiers are non-empty.")
+def is_valid_ticket(ticket_id: str, order_id: str) -> bool:
+    return bool(ticket_id and order_id)
