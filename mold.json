@@ -26,6 +26,18 @@
       "then": "refund the requested amount and reply to the customer",
       "numbers": {},
       "source": "order"
+    },
+    {
+      "id": "CHANGE-check-change-1",
+      "when": "from now on (overrides older rules where they differ)",
+      "then": "From now on, post every refund in #approvals too.",
+      "source": "change:check-change-1"
+    },
+    {
+      "id": "R2",
+      "when": "every refund",
+      "then": "post the refund in approvals",
+      "source": "change:check-change-1"
     }
   ],
   "handoff": [],
@@ -70,8 +82,14 @@
     "idempotency_key on every money call"
   ],
   "open_questions": [],
-  "mold_version": 1,
+  "mold_version": 2,
   "order_id": "check-order-1",
   "product_id": "contract-check-shop--order-1-a5db66",
-  "checks": []
+  "checks": [],
+  "changes": [
+    {
+      "order_id": "check-change-1",
+      "text": "From now on, post every refund in #approvals too."
+    }
+  ]
 }
